@@ -32,35 +32,58 @@ class AdamW(Optimizer):
             loss = closure()
 
         for group in self.param_groups:
+            params_with_grad = [p for p in group["params"] if p.grad is not None]
+            if not params_with_grad:
+                continue
 
-            # TODO: Clip gradients if max_grad_norm is set
-            if group['max_grad_norm'] is not None:
-                raise NotImplementedError()
-            
-            for p in group["params"]:
-                if p.grad is None:
+            max_grad_norm = group['max_grad_norm']
+            if max_grad_norm is not None:
+                torch.nn.utils.clip_grad_norm_(params_with_grad, max_grad_norm)
+
+            alpha = group["lr"]
+            beta_1, beta_2 = group["betas"]
+            eps = group["eps"]
+            weight_decay = group["weight_decay"]
+            correct_bias = group["correct_bias"]
+
+            for p in group['params']:
+                grad = p.grad
+                if grad is None:
                     continue
-                grad = p.grad.data
-                if grad.is_sparse:
+                if grad.is_sparse:  
                     raise RuntimeError("Adam does not support sparse gradients, please consider SparseAdam instead")
 
-                raise NotImplementedError()
-
-                # State should be stored in this dictionary
                 state = self.state[p]
+                if len(state) == 0:
+                    state['step'] = 0
+                    state['m'] = torch.zeros_like(p, memory_format=torch.preserve_format)
+                    state['v'] = torch.zeros_like(p, memory_format=torch.preserve_format)
 
-                # TODO: Access hyperparameters from the `group` dictionary
-                alpha = group["lr"]
+                m = state['m']
+                v = state['v']
 
-                # TODO: Update first and second moments of the gradients
+                with torch.no_grad():
+                    state['step'] += 1
+                    step = state['step']
 
-                # TODO: Bias correction
-                # Please note that we are using the "efficient version" given in Algorithm 2 
-                # https://arxiv.org/pdf/1711.05101
+                    m = beta_1 * m + (1 - beta_1) * grad
+                    v = beta_2 * v + (1 - beta_2) * grad * grad
 
-                # TODO: Update parameters
+                    if correct_bias:
+                        bias_correction1 = 1 - beta_1 ** step
+                        bias_correction2 = 1 - beta_2 ** step
+                        m_hat = m / bias_correction1
+                        v_hat = v / bias_correction2
+                    else:
+                        m_hat = m
+                        v_hat = v
 
-                # TODO: Add weight decay after the main gradient-based updates.
-                # Please note that the learning rate should be incorporated into this update.
+                    denom = v_hat.sqrt() + eps
+                    p.data = p.data - alpha * (m_hat / denom)
+                    if weight_decay != 0:
+                        p.data = p.data - alpha * weight_decay * p.data
+
+                state['m'] = m
+                state['v'] = v
 
         return loss

@@ -50,6 +50,7 @@ def apply_rotary_emb(
 
     _, seqlen, _, _ = query.shape
     device = query.device
+    ori_query,ori_key = query.dtype, key.dtype
     # todo
     #
     # Please refer to Lecture 5 slides in https://cmu-l3.github.io/anlp-fall2025/static_files/anlp-f2025-05-transformers.pdf
@@ -63,13 +64,32 @@ def apply_rotary_emb(
 
     # First, compute the trigonometric values in the second and fourth columns in
     # slide 49 (linked above).
-
+    # d = min(seqlen, max_seq_len)
+    # if d != seqlen:
+    #     query_real = query_real[:, :d, :, :]
+    #     query_imag = query_imag[:, :d, :, :]
+    #     key_real = key_real[:, :d, :, :]
+    #     key_imag = key_imag[:, :d, :, :]
+    if seqlen > max_seq_len:
+        raise ValueError("Sequence length is greater than max sequence length")
+    d = seqlen
+    theta_pos = theta ** (-torch.arange(0, head_dim, 2, device=device, dtype=torch.float32) / head_dim)
+    theta_pos = torch.arange(0, d, device=device, dtype=torch.float32).view(-1, 1) @ theta_pos.view(1, -1) # (seqlen, head_dim/2)
+    cos_rope_matrix = torch.cos(theta_pos) # each element is cos(m*theta_i), where i <= head_dim/2
+    sin_rope_matrix = torch.sin(theta_pos)
+    query_real_rope = torch.mul(query_real.transpose(1, 2), cos_rope_matrix) - torch.mul(query_imag.transpose(1, 2), sin_rope_matrix) # (batch, local_heads, seqlen, head_dim/2)
+    query_imag_rope = torch.mul(query_real.transpose(1, 2), sin_rope_matrix) + torch.mul(query_imag.transpose(1, 2), cos_rope_matrix)
+    key_real_rope = torch.mul(key_real.transpose(1, 2), cos_rope_matrix) - torch.mul(key_imag.transpose(1, 2), sin_rope_matrix)
+    key_imag_rope = torch.mul(key_real.transpose(1, 2), sin_rope_matrix) + torch.mul(key_imag.transpose(1, 2), cos_rope_matrix)
+    # Then combine the real and imaginary parts back together. 
+    query_rope = torch.stack([query_real_rope, query_imag_rope], dim=-1).transpose(1, 2).reshape(query.shape)
+    key_rope = torch.stack([key_real_rope, key_imag_rope], dim=-1).transpose(1, 2).reshape(key.shape)
+    
+    
     # Then, combine these trigonometric values with the tensors query_real, query_imag,
     # key_real, and key_imag.
 
-    raise NotImplementedError
-
-    query_out = None
-    key_out = None
     # Return the rotary position embeddings for the query and key tensors
+    query_out = query_rope.type(ori_query)
+    key_out = key_rope.type(ori_key)
     return query_out, key_out

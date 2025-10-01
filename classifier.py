@@ -17,12 +17,15 @@ class LlamaZeroShotClassifier(torch.nn.Module):
 			param.requires_grad = False
 		assert len(label_names) == self.num_labels
 		self.tokenizer = tokenizer
+		if getattr(self.llama.config, 'pad_token_id', None) is None:
+			self.llama.config.pad_token_id = tokenizer.pad_id
 		self.label_name_ids = [tokenizer.encode(label, bos=False, eos=False) for label in label_names]
 
 
 	def forward(self, input_ids):
 		# compute the completion probability of each label string
-		logits, _ = self.llama(input_ids)
+		attention_mask = (input_ids != self.tokenizer.pad_id)
+		logits, _ = self.llama(input_ids, attention_mask=attention_mask)
 		log_probabilities = F.log_softmax(logits, dim=-1)
 		label_probabilities = torch.zeros((log_probabilities.shape[0], self.num_labels), device=log_probabilities.device)
 		for i, label_token_ids in enumerate(self.label_name_ids):
@@ -42,10 +45,14 @@ class LlamaEmbeddingClassifier(torch.nn.Module):
 			elif config.option == 'finetune':
 				param.requires_grad = True
 
+		if getattr(self.llama.config, 'pad_token_id', None) is None:
+			self.llama.config.pad_token_id = Tokenizer().pad_id
+		self.pad_token_id = self.llama.config.pad_token_id
+
 		self.dropout = torch.nn.Dropout(config.hidden_dropout_prob)
 		self.classifier_head = torch.nn.Linear(self.llama.config.dim, self.num_labels)
 
-	def forward(self, input_ids):
+	def forward(self, input_ids, lengths=None):
 		'''
 		1) Find the hidden state after the final token of the input sequence
 		2) Apply dropout (self.dropout) to the hidden state at training time to mitigate
@@ -54,5 +61,21 @@ class LlamaEmbeddingClassifier(torch.nn.Module):
 		   logits (unnormalized probabilities) over all classes.
 		3) Take the log-softmax of the logits and return log-probabilities over all classes.
 		'''
-		# todo
-		raise NotImplementedError
+		device = input_ids.device
+		if lengths is None:
+			if self.pad_token_id is None:
+				lengths = torch.full((input_ids.size(0),), input_ids.size(1), device=device, dtype=torch.long)
+			else:
+				lengths = (input_ids != self.pad_token_id).sum(dim=1)
+		else:
+			lengths = lengths.to(device)
+		lengths = torch.clamp(lengths, min=1)
+		attention_mask = torch.arange(input_ids.size(1), device=device).unsqueeze(0) < lengths.unsqueeze(1)
+		_, hidden_state = self.llama(input_ids, attention_mask=attention_mask)
+		last_token_indices = lengths - 1
+		batch_indices = torch.arange(hidden_state.size(0), device=hidden_state.device)
+		final_token_h = hidden_state[batch_indices, last_token_indices, :]
+		dropped_final_token_h = self.dropout(final_token_h)
+		logits = self.classifier_head(dropped_final_token_h)
+		log_probabilities = F.log_softmax(logits, dim=-1)
+		return log_probabilities

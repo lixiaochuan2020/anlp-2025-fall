@@ -48,7 +48,8 @@ class LoRALayer(nn.Module):
             Output tensor of shape (batch, seq, out_features)
         """
         # todo
-        raise NotImplementedError
+
+        return self.original_layer(x) + self.scaling * (torch.matmul(torch.matmul(x, self.lora_A.transpose(0, 1)), self.lora_B.transpose(0, 1)))
 
 
 

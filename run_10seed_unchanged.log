@@ -1,0 +1,1646 @@
+Running with seed 1337
+--------------------------------
+Running zero-shot sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1337, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-prompting-output.txt', 'test_out': 'sst-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.234
+test acc :: 0.249
+Running zero-shot cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1337, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-prompting-output.txt', 'test_out': 'cfimdb-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.490
+test acc :: 0.109
+Running finetuning sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1337, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-finetuning-output.txt', 'test_out': 'sst-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 1.891, train acc :: 0.263, dev acc :: 0.265
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 1.646, train acc :: 0.301, dev acc :: 0.296
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 1.500, train acc :: 0.470, dev acc :: 0.383
+epoch 3: train loss :: 1.259, train acc :: 0.516, dev acc :: 0.378
+save the model to finetune-5-2e-05.pt
+epoch 4: train loss :: 1.008, train acc :: 0.765, dev acc :: 0.411
+load model from finetune-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.411
+test acc :: 0.399
+Running finetuning cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1337, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-finetuning-output.txt', 'test_out': 'cfimdb-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 0.976, train acc :: 0.501, dev acc :: 0.502
+epoch 1: train loss :: 0.818, train acc :: 0.503, dev acc :: 0.502
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 0.745, train acc :: 0.530, dev acc :: 0.518
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 0.583, train acc :: 0.882, dev acc :: 0.829
+save the model to finetune-5-2e-05.pt
+epoch 4: train loss :: 0.341, train acc :: 0.917, dev acc :: 0.837
+load model from finetune-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.837
+test acc :: 0.471
+Running lora sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1337, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-lora-output.txt', 'test_out': 'sst-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 3.819, train acc :: 0.238, dev acc :: 0.237
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 1: train loss :: 2.537, train acc :: 0.259, dev acc :: 0.259
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 2.459, train acc :: 0.263, dev acc :: 0.263
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 3: train loss :: 2.367, train acc :: 0.261, dev acc :: 0.270
+LoRA epoch 4: train loss :: 2.322, train acc :: 0.261, dev acc :: 0.265
+load model from lora-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.270
+test acc :: 0.264
+Running lora cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1337, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-lora-output.txt', 'test_out': 'cfimdb-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 1.197, train acc :: 0.493, dev acc :: 0.490
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 1: train loss :: 1.132, train acc :: 0.510, dev acc :: 0.502
+LoRA epoch 2: train loss :: 1.114, train acc :: 0.503, dev acc :: 0.482
+LoRA epoch 3: train loss :: 1.105, train acc :: 0.511, dev acc :: 0.482
+LoRA epoch 4: train loss :: 1.046, train acc :: 0.523, dev acc :: 0.478
+load model from lora-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.506
+test acc :: 0.318
+Running with seed 1338
+--------------------------------
+Running zero-shot sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1338, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-prompting-output.txt', 'test_out': 'sst-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.234
+test acc :: 0.249
+Running zero-shot cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1338, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-prompting-output.txt', 'test_out': 'cfimdb-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.490
+test acc :: 0.109
+Running finetuning sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1338, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-finetuning-output.txt', 'test_out': 'sst-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 1.996, train acc :: 0.284, dev acc :: 0.293
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 1.735, train acc :: 0.357, dev acc :: 0.329
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 1.534, train acc :: 0.467, dev acc :: 0.381
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 1.270, train acc :: 0.658, dev acc :: 0.397
+epoch 4: train loss :: 0.945, train acc :: 0.783, dev acc :: 0.396
+load model from finetune-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.397
+test acc :: 0.396
+Running finetuning cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1338, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-finetuning-output.txt', 'test_out': 'cfimdb-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 1.038, train acc :: 0.526, dev acc :: 0.514
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 0.880, train acc :: 0.574, dev acc :: 0.571
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 0.715, train acc :: 0.776, dev acc :: 0.788
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 0.528, train acc :: 0.829, dev acc :: 0.837
+epoch 4: train loss :: 0.503, train acc :: 0.827, dev acc :: 0.820
+load model from finetune-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.837
+test acc :: 0.457
+Running lora sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1338, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-lora-output.txt', 'test_out': 'sst-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 3.289, train acc :: 0.227, dev acc :: 0.223
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 1: train loss :: 2.459, train acc :: 0.243, dev acc :: 0.240
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 2.405, train acc :: 0.255, dev acc :: 0.246
+LoRA epoch 3: train loss :: 2.308, train acc :: 0.261, dev acc :: 0.246
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 4: train loss :: 2.150, train acc :: 0.263, dev acc :: 0.253
+load model from lora-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.253
+test acc :: 0.267
+Running lora cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1338, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-lora-output.txt', 'test_out': 'cfimdb-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 1.155, train acc :: 0.520, dev acc :: 0.510
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 1: train loss :: 1.059, train acc :: 0.521, dev acc :: 0.527
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 1.049, train acc :: 0.514, dev acc :: 0.543
+LoRA epoch 3: train loss :: 1.085, train acc :: 0.508, dev acc :: 0.527
+LoRA epoch 4: train loss :: 1.009, train acc :: 0.535, dev acc :: 0.527
+load model from lora-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.543
+test acc :: 0.439
+Running with seed 1339
+--------------------------------
+Running zero-shot sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1339, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-prompting-output.txt', 'test_out': 'sst-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.234
+test acc :: 0.249
+Running zero-shot cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1339, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-prompting-output.txt', 'test_out': 'cfimdb-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.490
+test acc :: 0.109
+Running finetuning sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1339, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-finetuning-output.txt', 'test_out': 'sst-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 2.017, train acc :: 0.281, dev acc :: 0.277
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 1.749, train acc :: 0.364, dev acc :: 0.336
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 1.538, train acc :: 0.482, dev acc :: 0.388
+epoch 3: train loss :: 1.285, train acc :: 0.592, dev acc :: 0.382
+save the model to finetune-5-2e-05.pt
+epoch 4: train loss :: 0.973, train acc :: 0.855, dev acc :: 0.400
+load model from finetune-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.400
+test acc :: 0.432
+Running finetuning cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1339, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-finetuning-output.txt', 'test_out': 'cfimdb-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 1.002, train acc :: 0.503, dev acc :: 0.502
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 0.865, train acc :: 0.538, dev acc :: 0.514
+epoch 2: train loss :: 0.883, train acc :: 0.508, dev acc :: 0.502
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 0.770, train acc :: 0.542, dev acc :: 0.527
+save the model to finetune-5-2e-05.pt
+epoch 4: train loss :: 0.504, train acc :: 0.925, dev acc :: 0.902
+load model from finetune-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.902
+test acc :: 0.510
+Running lora sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1339, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-lora-output.txt', 'test_out': 'sst-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 3.532, train acc :: 0.241, dev acc :: 0.231
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 1: train loss :: 2.570, train acc :: 0.266, dev acc :: 0.270
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 2.479, train acc :: 0.264, dev acc :: 0.273
+LoRA epoch 3: train loss :: 2.354, train acc :: 0.270, dev acc :: 0.252
+LoRA epoch 4: train loss :: 2.255, train acc :: 0.264, dev acc :: 0.255
+load model from lora-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.273
+test acc :: 0.264
+Running lora cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1339, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-lora-output.txt', 'test_out': 'cfimdb-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 1.170, train acc :: 0.525, dev acc :: 0.535
+LoRA epoch 1: train loss :: 1.037, train acc :: 0.517, dev acc :: 0.518
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 1.064, train acc :: 0.550, dev acc :: 0.576
+LoRA epoch 3: train loss :: 1.033, train acc :: 0.543, dev acc :: 0.543
+LoRA epoch 4: train loss :: 1.061, train acc :: 0.545, dev acc :: 0.559
+load model from lora-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.576
+test acc :: 0.418
+Running with seed 1340
+--------------------------------
+Running zero-shot sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1340, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-prompting-output.txt', 'test_out': 'sst-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.234
+test acc :: 0.249
+Running zero-shot cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1340, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-prompting-output.txt', 'test_out': 'cfimdb-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.490
+test acc :: 0.109
+Running finetuning sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1340, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-finetuning-output.txt', 'test_out': 'sst-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 2.006, train acc :: 0.319, dev acc :: 0.311
+epoch 1: train loss :: 1.624, train acc :: 0.346, dev acc :: 0.311
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 1.380, train acc :: 0.549, dev acc :: 0.398
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 1.135, train acc :: 0.677, dev acc :: 0.410
+epoch 4: train loss :: 0.796, train acc :: 0.857, dev acc :: 0.401
+load model from finetune-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.410
+test acc :: 0.419
+Running finetuning cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1340, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-finetuning-output.txt', 'test_out': 'cfimdb-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 1.157, train acc :: 0.520, dev acc :: 0.498
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 0.861, train acc :: 0.504, dev acc :: 0.502
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 0.760, train acc :: 0.788, dev acc :: 0.808
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 0.466, train acc :: 0.861, dev acc :: 0.820
+epoch 4: train loss :: 0.307, train acc :: 0.851, dev acc :: 0.780
+load model from finetune-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.820
+test acc :: 0.639
+Running lora sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1340, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-lora-output.txt', 'test_out': 'sst-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 2.725, train acc :: 0.271, dev acc :: 0.263
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 1: train loss :: 2.446, train acc :: 0.278, dev acc :: 0.270
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 2.393, train acc :: 0.279, dev acc :: 0.274
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 3: train loss :: 2.355, train acc :: 0.277, dev acc :: 0.292
+LoRA epoch 4: train loss :: 2.306, train acc :: 0.287, dev acc :: 0.279
+load model from lora-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.291
+test acc :: 0.273
+Running lora cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1340, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-lora-output.txt', 'test_out': 'cfimdb-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 1.157, train acc :: 0.482, dev acc :: 0.510
+LoRA epoch 1: train loss :: 1.116, train acc :: 0.486, dev acc :: 0.494
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 1.166, train acc :: 0.495, dev acc :: 0.518
+LoRA epoch 3: train loss :: 1.095, train acc :: 0.498, dev acc :: 0.518
+LoRA epoch 4: train loss :: 1.108, train acc :: 0.489, dev acc :: 0.453
+load model from lora-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.514
+test acc :: 0.199
+Running with seed 1341
+--------------------------------
+Running zero-shot sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1341, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-prompting-output.txt', 'test_out': 'sst-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.234
+test acc :: 0.249
+Running zero-shot cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1341, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-prompting-output.txt', 'test_out': 'cfimdb-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.490
+test acc :: 0.109
+Running finetuning sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1341, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-finetuning-output.txt', 'test_out': 'sst-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 1.890, train acc :: 0.277, dev acc :: 0.269
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 1.667, train acc :: 0.361, dev acc :: 0.334
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 1.450, train acc :: 0.491, dev acc :: 0.408
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 1.180, train acc :: 0.687, dev acc :: 0.421
+epoch 4: train loss :: 0.837, train acc :: 0.819, dev acc :: 0.404
+load model from finetune-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.421
+test acc :: 0.448
+Running finetuning cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1341, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-finetuning-output.txt', 'test_out': 'cfimdb-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 0.981, train acc :: 0.571, dev acc :: 0.551
+epoch 1: train loss :: 0.831, train acc :: 0.570, dev acc :: 0.539
+epoch 2: train loss :: 0.764, train acc :: 0.540, dev acc :: 0.518
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 0.515, train acc :: 0.882, dev acc :: 0.869
+save the model to finetune-5-2e-05.pt
+epoch 4: train loss :: 0.315, train acc :: 0.920, dev acc :: 0.873
+load model from finetune-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.873
+test acc :: 0.473
+Running lora sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1341, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-lora-output.txt', 'test_out': 'sst-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 2.700, train acc :: 0.244, dev acc :: 0.223
+LoRA epoch 1: train loss :: 2.398, train acc :: 0.239, dev acc :: 0.218
+LoRA epoch 2: train loss :: 2.335, train acc :: 0.249, dev acc :: 0.221
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 3: train loss :: 2.231, train acc :: 0.258, dev acc :: 0.243
+LoRA epoch 4: train loss :: 2.076, train acc :: 0.252, dev acc :: 0.243
+load model from lora-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.243
+test acc :: 0.238
+Running lora cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1341, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-lora-output.txt', 'test_out': 'cfimdb-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 1.207, train acc :: 0.514, dev acc :: 0.555
+LoRA epoch 1: train loss :: 1.141, train acc :: 0.543, dev acc :: 0.539
+LoRA epoch 2: train loss :: 1.037, train acc :: 0.545, dev acc :: 0.551
+LoRA epoch 3: train loss :: 0.957, train acc :: 0.581, dev acc :: 0.555
+LoRA epoch 4: train loss :: 0.989, train acc :: 0.514, dev acc :: 0.547
+load model from lora-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.555
+test acc :: 0.746
+Running with seed 1342
+--------------------------------
+Running zero-shot sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1342, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-prompting-output.txt', 'test_out': 'sst-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.234
+test acc :: 0.249
+Running zero-shot cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1342, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-prompting-output.txt', 'test_out': 'cfimdb-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.490
+test acc :: 0.109
+Running finetuning sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1342, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-finetuning-output.txt', 'test_out': 'sst-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 2.058, train acc :: 0.273, dev acc :: 0.254
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 1.680, train acc :: 0.390, dev acc :: 0.348
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 1.463, train acc :: 0.530, dev acc :: 0.389
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 1.230, train acc :: 0.680, dev acc :: 0.418
+epoch 4: train loss :: 0.941, train acc :: 0.842, dev acc :: 0.390
+load model from finetune-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.418
+test acc :: 0.417
+Running finetuning cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1342, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-finetuning-output.txt', 'test_out': 'cfimdb-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 0.969, train acc :: 0.535, dev acc :: 0.514
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 0.900, train acc :: 0.523, dev acc :: 0.518
+epoch 2: train loss :: 0.866, train acc :: 0.504, dev acc :: 0.502
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 0.797, train acc :: 0.602, dev acc :: 0.527
+save the model to finetune-5-2e-05.pt
+epoch 4: train loss :: 0.717, train acc :: 0.803, dev acc :: 0.784
+load model from finetune-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.784
+test acc :: 0.393
+Running lora sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1342, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-lora-output.txt', 'test_out': 'sst-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 3.114, train acc :: 0.259, dev acc :: 0.229
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 1: train loss :: 2.709, train acc :: 0.259, dev acc :: 0.238
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 2.570, train acc :: 0.263, dev acc :: 0.253
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 3: train loss :: 2.322, train acc :: 0.264, dev acc :: 0.262
+LoRA epoch 4: train loss :: 2.197, train acc :: 0.264, dev acc :: 0.258
+load model from lora-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.262
+test acc :: 0.267
+Running lora cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1342, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-lora-output.txt', 'test_out': 'cfimdb-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 1.449, train acc :: 0.496, dev acc :: 0.522
+LoRA epoch 1: train loss :: 1.264, train acc :: 0.492, dev acc :: 0.518
+LoRA epoch 2: train loss :: 1.251, train acc :: 0.537, dev acc :: 0.498
+LoRA epoch 3: train loss :: 1.095, train acc :: 0.552, dev acc :: 0.478
+LoRA epoch 4: train loss :: 1.101, train acc :: 0.562, dev acc :: 0.518
+load model from lora-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.522
+test acc :: 0.797
+Running with seed 1343
+--------------------------------
+Running zero-shot sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1343, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-prompting-output.txt', 'test_out': 'sst-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.234
+test acc :: 0.249
+Running zero-shot cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1343, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-prompting-output.txt', 'test_out': 'cfimdb-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.490
+test acc :: 0.109
+Running finetuning sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1343, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-finetuning-output.txt', 'test_out': 'sst-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 1.919, train acc :: 0.269, dev acc :: 0.272
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 1.673, train acc :: 0.364, dev acc :: 0.348
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 1.468, train acc :: 0.513, dev acc :: 0.420
+epoch 3: train loss :: 1.224, train acc :: 0.642, dev acc :: 0.414
+epoch 4: train loss :: 0.905, train acc :: 0.845, dev acc :: 0.411
+load model from finetune-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.420
+test acc :: 0.411
+Running finetuning cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1343, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-finetuning-output.txt', 'test_out': 'cfimdb-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 0.961, train acc :: 0.500, dev acc :: 0.494
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 0.828, train acc :: 0.502, dev acc :: 0.502
+epoch 2: train loss :: 0.792, train acc :: 0.499, dev acc :: 0.498
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 0.746, train acc :: 0.627, dev acc :: 0.588
+epoch 4: train loss :: 0.726, train acc :: 0.535, dev acc :: 0.535
+load model from finetune-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.588
+test acc :: 0.178
+Running lora sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1343, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-lora-output.txt', 'test_out': 'sst-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 2.959, train acc :: 0.243, dev acc :: 0.237
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 1: train loss :: 2.565, train acc :: 0.251, dev acc :: 0.253
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 2.485, train acc :: 0.247, dev acc :: 0.261
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 3: train loss :: 2.373, train acc :: 0.255, dev acc :: 0.262
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 4: train loss :: 2.248, train acc :: 0.261, dev acc :: 0.268
+load model from lora-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.268
+test acc :: 0.239
+Running lora cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1343, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-lora-output.txt', 'test_out': 'cfimdb-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 1.203, train acc :: 0.506, dev acc :: 0.498
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 1: train loss :: 1.115, train acc :: 0.505, dev acc :: 0.527
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 1.129, train acc :: 0.506, dev acc :: 0.551
+LoRA epoch 3: train loss :: 1.090, train acc :: 0.508, dev acc :: 0.510
+LoRA epoch 4: train loss :: 1.032, train acc :: 0.525, dev acc :: 0.543
+load model from lora-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.555
+test acc :: 0.379
+Running with seed 1344
+--------------------------------
+Running zero-shot sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1344, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-prompting-output.txt', 'test_out': 'sst-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.234
+test acc :: 0.249
+Running zero-shot cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1344, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-prompting-output.txt', 'test_out': 'cfimdb-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.490
+test acc :: 0.109
+Running finetuning sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1344, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-finetuning-output.txt', 'test_out': 'sst-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 2.022, train acc :: 0.275, dev acc :: 0.252
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 1.717, train acc :: 0.302, dev acc :: 0.279
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 1.567, train acc :: 0.443, dev acc :: 0.374
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 1.323, train acc :: 0.578, dev acc :: 0.402
+epoch 4: train loss :: 1.023, train acc :: 0.748, dev acc :: 0.395
+load model from finetune-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.402
+test acc :: 0.455
+Running finetuning cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1344, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-finetuning-output.txt', 'test_out': 'cfimdb-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 1.022, train acc :: 0.500, dev acc :: 0.502
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 0.786, train acc :: 0.588, dev acc :: 0.518
+epoch 2: train loss :: 0.769, train acc :: 0.502, dev acc :: 0.502
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 0.733, train acc :: 0.547, dev acc :: 0.522
+save the model to finetune-5-2e-05.pt
+epoch 4: train loss :: 0.622, train acc :: 0.832, dev acc :: 0.824
+load model from finetune-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.824
+test acc :: 0.395
+Running lora sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1344, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-lora-output.txt', 'test_out': 'sst-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 4.151, train acc :: 0.211, dev acc :: 0.211
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 1: train loss :: 2.858, train acc :: 0.252, dev acc :: 0.223
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 2.693, train acc :: 0.251, dev acc :: 0.239
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 3: train loss :: 2.481, train acc :: 0.257, dev acc :: 0.254
+LoRA epoch 4: train loss :: 2.330, train acc :: 0.261, dev acc :: 0.246
+load model from lora-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.257
+test acc :: 0.269
+Running lora cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1344, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-lora-output.txt', 'test_out': 'cfimdb-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 1.203, train acc :: 0.512, dev acc :: 0.473
+LoRA epoch 1: train loss :: 1.137, train acc :: 0.505, dev acc :: 0.445
+LoRA epoch 2: train loss :: 1.138, train acc :: 0.497, dev acc :: 0.445
+LoRA epoch 3: train loss :: 1.127, train acc :: 0.521, dev acc :: 0.469
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 4: train loss :: 1.060, train acc :: 0.521, dev acc :: 0.498
+load model from lora-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.502
+test acc :: 0.385
+Running with seed 1345
+--------------------------------
+Running zero-shot sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1345, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-prompting-output.txt', 'test_out': 'sst-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.234
+test acc :: 0.249
+Running zero-shot cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1345, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-prompting-output.txt', 'test_out': 'cfimdb-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.490
+test acc :: 0.109
+Running finetuning sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1345, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-finetuning-output.txt', 'test_out': 'sst-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 2.075, train acc :: 0.281, dev acc :: 0.256
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 1.709, train acc :: 0.398, dev acc :: 0.338
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 1.452, train acc :: 0.530, dev acc :: 0.411
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 1.209, train acc :: 0.710, dev acc :: 0.417
+epoch 4: train loss :: 0.881, train acc :: 0.854, dev acc :: 0.402
+load model from finetune-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.417
+test acc :: 0.421
+Running finetuning cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1345, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-finetuning-output.txt', 'test_out': 'cfimdb-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 0.936, train acc :: 0.518, dev acc :: 0.498
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 0.789, train acc :: 0.501, dev acc :: 0.502
+epoch 2: train loss :: 0.760, train acc :: 0.500, dev acc :: 0.498
+save the model to finetune-5-2e-05.pt
+epoch 3: train loss :: 0.706, train acc :: 0.564, dev acc :: 0.547
+save the model to finetune-5-2e-05.pt
+epoch 4: train loss :: 0.587, train acc :: 0.880, dev acc :: 0.865
+load model from finetune-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.865
+test acc :: 0.506
+Running lora sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1345, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-lora-output.txt', 'test_out': 'sst-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 2.838, train acc :: 0.241, dev acc :: 0.245
+LoRA epoch 1: train loss :: 2.485, train acc :: 0.254, dev acc :: 0.242
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 2.369, train acc :: 0.255, dev acc :: 0.246
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 3: train loss :: 2.310, train acc :: 0.262, dev acc :: 0.251
+LoRA epoch 4: train loss :: 2.210, train acc :: 0.264, dev acc :: 0.249
+load model from lora-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.251
+test acc :: 0.235
+Running lora cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1345, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-lora-output.txt', 'test_out': 'cfimdb-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 1.274, train acc :: 0.504, dev acc :: 0.502
+LoRA epoch 1: train loss :: 1.132, train acc :: 0.476, dev acc :: 0.494
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 1.100, train acc :: 0.510, dev acc :: 0.506
+LoRA epoch 3: train loss :: 1.027, train acc :: 0.495, dev acc :: 0.502
+LoRA epoch 4: train loss :: 0.945, train acc :: 0.507, dev acc :: 0.473
+load model from lora-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.506
+test acc :: 0.084
+Running with seed 1346
+--------------------------------
+Running zero-shot sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1346, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-prompting-output.txt', 'test_out': 'sst-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.234
+test acc :: 0.249
+Running zero-shot cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1346, 'epochs': 5, 'option': 'prompt', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-prompting-output.txt', 'test_out': 'cfimdb-test-prompting-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.490
+test acc :: 0.109
+Running finetuning sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1346, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-finetuning-output.txt', 'test_out': 'sst-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 1.867, train acc :: 0.316, dev acc :: 0.314
+epoch 1: train loss :: 1.672, train acc :: 0.296, dev acc :: 0.276
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 1.514, train acc :: 0.463, dev acc :: 0.385
+epoch 3: train loss :: 1.255, train acc :: 0.581, dev acc :: 0.381
+save the model to finetune-5-2e-05.pt
+epoch 4: train loss :: 0.935, train acc :: 0.811, dev acc :: 0.417
+load model from finetune-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.417
+test acc :: 0.450
+Running finetuning cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1346, 'epochs': 5, 'option': 'finetune', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-finetuning-output.txt', 'test_out': 'cfimdb-test-finetuning-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+save the model to finetune-5-2e-05.pt
+epoch 0: train loss :: 0.964, train acc :: 0.535, dev acc :: 0.490
+save the model to finetune-5-2e-05.pt
+epoch 1: train loss :: 0.792, train acc :: 0.523, dev acc :: 0.514
+save the model to finetune-5-2e-05.pt
+epoch 2: train loss :: 0.740, train acc :: 0.546, dev acc :: 0.535
+epoch 3: train loss :: 0.714, train acc :: 0.517, dev acc :: 0.510
+save the model to finetune-5-2e-05.pt
+epoch 4: train loss :: 0.487, train acc :: 0.795, dev acc :: 0.784
+load model from finetune-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.784
+test acc :: 0.736
+Running lora sst
+args: {'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1346, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'sst-dev-lora-output.txt', 'test_out': 'sst-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 80, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 2.740, train acc :: 0.236, dev acc :: 0.227
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 1: train loss :: 2.552, train acc :: 0.247, dev acc :: 0.237
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 2.413, train acc :: 0.246, dev acc :: 0.258
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 3: train loss :: 2.353, train acc :: 0.256, dev acc :: 0.275
+LoRA epoch 4: train loss :: 2.254, train acc :: 0.253, dev acc :: 0.272
+load model from lora-5-2e-05.pt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.275
+test acc :: 0.260
+Running lora cfimdb
+args: {'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'seed': 1346, 'epochs': 5, 'option': 'lora', 'use_gpu': True, 'generated_sentence_low_temp_out': 'generated-sentence-temp-0.txt', 'generated_sentence_high_temp_out': 'generated-sentence-temp-1.txt', 'dev_out': 'cfimdb-dev-lora-output.txt', 'test_out': 'cfimdb-test-lora-output.txt', 'lora_rank': 4, 'lora_alpha': 1.0, 'batch_size': 10, 'hidden_dropout_prob': 0.3, 'lr': 2e-05}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+Applying LoRA with rank=4, alpha=1.0
+Applied LoRA to layers.0.attention.compute_query
+Applied LoRA to layers.0.attention.compute_key
+Applied LoRA to layers.0.attention.compute_value
+Applied LoRA to layers.0.attention.compute_output
+Applied LoRA to layers.1.attention.compute_query
+Applied LoRA to layers.1.attention.compute_key
+Applied LoRA to layers.1.attention.compute_value
+Applied LoRA to layers.1.attention.compute_output
+Applied LoRA to layers.2.attention.compute_query
+Applied LoRA to layers.2.attention.compute_key
+Applied LoRA to layers.2.attention.compute_value
+Applied LoRA to layers.2.attention.compute_output
+Applied LoRA to layers.3.attention.compute_query
+Applied LoRA to layers.3.attention.compute_key
+Applied LoRA to layers.3.attention.compute_value
+Applied LoRA to layers.3.attention.compute_output
+Applied LoRA to layers.4.attention.compute_query
+Applied LoRA to layers.4.attention.compute_key
+Applied LoRA to layers.4.attention.compute_value
+Applied LoRA to layers.4.attention.compute_output
+Applied LoRA to layers.5.attention.compute_query
+Applied LoRA to layers.5.attention.compute_key
+Applied LoRA to layers.5.attention.compute_value
+Applied LoRA to layers.5.attention.compute_output
+Applied LoRA to layers.6.attention.compute_query
+Applied LoRA to layers.6.attention.compute_key
+Applied LoRA to layers.6.attention.compute_value
+Applied LoRA to layers.6.attention.compute_output
+Applied LoRA to layers.7.attention.compute_query
+Applied LoRA to layers.7.attention.compute_key
+Applied LoRA to layers.7.attention.compute_value
+Applied LoRA to layers.7.attention.compute_output
+Training 66 parameter groups (LoRA + classifier)
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 0: train loss :: 1.156, train acc :: 0.504, dev acc :: 0.506
+LoRA epoch 1: train loss :: 1.138, train acc :: 0.487, dev acc :: 0.482
+Merging LoRA weights back into original model...
+save the model to lora-5-2e-05.pt
+Saved merged model to lora-5-2e-05.pt
+LoRA epoch 2: train loss :: 1.173, train acc :: 0.518, dev acc :: 0.518
+LoRA epoch 3: train loss :: 1.110, train acc :: 0.524, dev acc :: 0.502
+LoRA epoch 4: train loss :: 1.077, train acc :: 0.538, dev acc :: 0.514
+load model from lora-5-2e-05.pt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.514
+test acc :: 0.193

@@ -43,9 +43,11 @@ class LayerNorm(torch.nn.Module):
             torch.Tensor: The normalized tensor.
         """
         # todo
-        raise NotImplementedError
+        mean = x.mean(dim=-1, keepdim=True)
+        var = x.var(dim=-1, keepdim=True, correction=0)
+        return (x - mean) / torch.sqrt(var + self.eps)
 
-    def forward(self, x):
+    def forward(self, x, attention_mask: Optional[torch.Tensor] = None):
         """
         Apply layer normalization.
 
@@ -82,7 +84,8 @@ class Attention(nn.Module):
     def compute_query_key_value_scores(self,
                                        query: torch.Tensor,
                                        key: torch.Tensor,
-                                       value: torch.Tensor) -> torch.Tensor:
+                                       value: torch.Tensor,
+                                       attention_mask: Optional[torch.Tensor] = None) -> torch.Tensor:
         '''
         Jointly compute Scaled Dot Product Attention (see Section 3.2.1 in
         https://arxiv.org/abs/1706.03762 for details). The query, key, and
@@ -94,11 +97,20 @@ class Attention(nn.Module):
         attention matrix before applying it to the value tensor.
         '''
         # todo
-        raise NotImplementedError
+        attention_keys = torch.matmul(query, key.transpose(-2, -1)) / math.sqrt(self.head_dim)
+        if attention_mask is not None:
+            mask_value = torch.finfo(attention_keys.dtype).min
+            # mask_value = -10000.0
+            attention_keys = attention_keys.masked_fill(attention_mask, mask_value)
+        softmax_attention_scores = F.softmax(attention_keys, dim=-1)
+        attention_weights = self.attn_dropout(softmax_attention_scores)
+        attention_scores = torch.matmul(attention_weights, value)
+        return attention_scores
 
     def forward(
         self,
-        x: torch.Tensor
+        x: torch.Tensor,
+        attention_mask: Optional[torch.Tensor] = None
     ):
         '''
         Llama2 uses Grouped-Query Attention. The details of GQA are actually
@@ -131,7 +143,7 @@ class Attention(nn.Module):
         query = query.transpose(1, 2)  # (bs, n_local_heads, seqlen, head_dim)
         key = key.transpose(1, 2)
         value = value.transpose(1, 2)
-        output = self.compute_query_key_value_scores(query, key, value)
+        output = self.compute_query_key_value_scores(query, key, value, attention_mask=attention_mask)
 
         # restore time as batch dimension and concat heads
         output = output.transpose(1, 2).contiguous().view(batch_size, seqlen, -1)
@@ -181,7 +193,7 @@ class LlamaLayer(nn.Module):
         self.attention_norm = LayerNorm(config.dim, eps=config.layer_norm_eps)
         self.ffn_norm = LayerNorm(config.dim, eps=config.layer_norm_eps)
 
-    def forward(self, x):
+    def forward(self, x, attention_mask: Optional[torch.Tensor] = None):
         '''
         This is the forward pass of the basic transformer building block. This is a
         modernized version of the block shown on the left of Figure 1 on
@@ -197,7 +209,17 @@ class LlamaLayer(nn.Module):
            output of the feed-forward network
         '''
         # todo
-        raise NotImplementedError
+        # 1) layer normalization
+        x_residual = x
+        norm_x = self.attention_norm(x)
+        # 2) self-attention  & residual connection
+        x = self.attention(norm_x, attention_mask=attention_mask) + x_residual
+        # 3) layer normalization
+        x_residual = x
+        norm_x = self.ffn_norm(x)
+        # 4) feed-forward & residual connection
+        x = self.feed_forward(norm_x) + x_residual
+        return x
 
 class Llama(LlamaPreTrainedModel):
     def __init__(self, config: LlamaConfig):
@@ -238,13 +260,24 @@ class Llama(LlamaPreTrainedModel):
         elif isinstance(module, nn.Embedding):
             torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
-    def forward(self, tokens: torch.Tensor, targets: Optional[torch.Tensor] = None) -> torch.Tensor:
+    def forward(self,
+                tokens: torch.Tensor,
+                targets: Optional[torch.Tensor] = None,
+                attention_mask: Optional[torch.Tensor] = None) -> torch.Tensor:
         _batch_size, seqlen = tokens.shape
+
+        key_padding_mask = None
+        if attention_mask is not None:
+            if attention_mask.shape != tokens.shape:
+                raise ValueError("attention_mask must have the same shape as tokens")
+            attention_mask = attention_mask.to(tokens.device).bool()
+            key_padding_mask = (~attention_mask).unsqueeze(1).unsqueeze(2)
+
         h = self.tok_embeddings(tokens)
         h = self.dropout(h)
 
         for layer in self.layers:
-            h = layer(h)
+            h = layer(h, attention_mask=key_padding_mask)
         h = self.norm(h)
 
         if targets is not None:
@@ -274,11 +307,10 @@ class Llama(LlamaPreTrainedModel):
             logits, _ = self(idx_cond)
             logits = logits[:, -1, :] # crop to just the final time step
             # todo
-            raise NotImplementedError
-            
             if temperature == 0.0:
                 # select the single most likely index
-                idx_next = None
+                vocab_distribution = F.softmax(logits, dim=-1)
+                idx_next = torch.argmax(vocab_distribution, dim=-1).unsqueeze(-1)
             else:
                 '''
                 Perform temperature sampling with epsilon sampling:
@@ -288,7 +320,15 @@ class Llama(LlamaPreTrainedModel):
                 4) Renormalize the filtered probabilities so they sum to 1.
                 5) Sample from this filtered probability distribution.
                 '''
-                idx_next = None
+                vocab_distribution = F.softmax(logits / temperature, dim=-1)
+                mask = vocab_distribution < epsilon
+                if mask.all(): # make sure the program does not crash when all tokens are filtered out
+                    vocab_distribution = F.softmax(logits, dim=-1)
+                    idx_next = torch.argmax(vocab_distribution, dim=-1).unsqueeze(-1)
+                else:
+                    vocab_distribution = vocab_distribution.masked_fill(mask, 0)
+                    filtered_vocab_distribution = vocab_distribution / vocab_distribution.sum(dim=-1, keepdim=True)
+                    idx_next = torch.multinomial(filtered_vocab_distribution, num_samples=1)
             # append sampled index to the running sequence and continue
             idx = torch.cat((idx, idx_next), dim=1)
         

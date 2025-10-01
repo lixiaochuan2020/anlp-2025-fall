@@ -48,19 +48,22 @@ class LlamaDataset(Dataset):
 		sents = [x[0] for x in data]
 		labels = [x[1] for x in data]
 		encoding = [self.tokenizer.encode(s, bos=True, eos=self.eos) for s in sents]
-		max_length_in_batch = max([len(sentence) for sentence in encoding])
+		lengths = [len(sentence) for sentence in encoding]
+		max_length_in_batch = max(lengths)
 		encoding_padded = [sentence + [self.tokenizer.pad_id] * (max_length_in_batch - len(sentence)) for sentence in encoding]
 		token_ids = torch.LongTensor(encoding_padded)
 		labels = torch.LongTensor(labels)
+		lengths = torch.LongTensor(lengths)
 
-		return token_ids, labels, sents
+		return token_ids, labels, lengths, sents
 
 	def collate_fn(self, all_data):
 
-		token_ids, labels, sents = self.pad_data(all_data)
+		token_ids, labels, lengths, sents = self.pad_data(all_data)
 		batched_data = {
 				'token_ids': token_ids,
 				'labels': labels,
+				'lengths': lengths,
 				'sents': sents,
 			}
 
@@ -100,10 +103,16 @@ def model_eval(dataloader, model, device):
 	sents = []
 	for step, batch in enumerate(tqdm(dataloader, desc=f'eval', disable=TQDM_DISABLE)):
 		b_ids, b_labels, b_sents = batch['token_ids'], batch['labels'], batch['sents']
+		b_lengths = batch.get('lengths')
 
 		b_ids = b_ids.to(device)
+		if b_lengths is not None:
+			b_lengths = b_lengths.to(device)
 
-		logits = model(b_ids)
+		try:
+			logits = model(b_ids, lengths=b_lengths)
+		except TypeError:
+			logits = model(b_ids)
 		logits = logits.detach().cpu().numpy()
 		preds = np.argmax(logits, axis=1).flatten()
 
@@ -190,12 +199,14 @@ def train(args):
 		num_batches = 0
 		for step, batch in enumerate(tqdm(train_dataloader, desc=f'train-{epoch}', disable=TQDM_DISABLE)):
 			b_ids, b_labels, b_sents = batch['token_ids'], batch['labels'], batch['sents']
+			b_lengths = batch['lengths']
 
 			b_ids = b_ids.to(device)
 			b_labels = b_labels.to(device)
+			b_lengths = b_lengths.to(device)
 
 			optimizer.zero_grad()
-			logits = model(b_ids)
+			logits = model(b_ids, lengths=b_lengths)
 			loss = F.nll_loss(logits, b_labels.view(-1), reduction='sum') / args.batch_size
 
 			loss.backward()
@@ -270,12 +281,14 @@ def train_lora(args):
 		num_batches = 0
 		for step, batch in enumerate(tqdm(train_dataloader, desc=f'lora-train-{epoch}', disable=TQDM_DISABLE)):
 			b_ids, b_labels, b_sents = batch['token_ids'], batch['labels'], batch['sents']
+			b_lengths = batch['lengths']
 
 			b_ids = b_ids.to(device)
 			b_labels = b_labels.to(device)
+			b_lengths = b_lengths.to(device)
 
 			optimizer.zero_grad()
-			logits = model(b_ids)
+			logits = model(b_ids, lengths=b_lengths)
 			loss = F.cross_entropy(logits, b_labels.view(-1), reduction='sum') / args.batch_size
 
 			loss.backward()
